@@ -1323,23 +1323,20 @@ body.modal-lock .phone-frame{ overflow: hidden !important; }
 }
 .contact-open{ width: auto; white-space: nowrap; padding: 14px 26px; }
 
-/* ✅ 프롤로그 우측 상단: 포토북(웨딩빌리지) 바로가기 — 메뉴 버튼(40px 흰 원)과 같은 높이·크기 */
-.bg-section.video-section .photobook-btn{
-  position: absolute; z-index: 3;
-  top: calc(14px / var(--z)); right: calc(14px / var(--z));
-  display: flex; flex-direction: row-reverse; align-items: center; gap: calc(7px / var(--z));
-  color: #222; font-size: calc(14px / var(--z)); font-weight: 700; line-height: 1; text-decoration: none; white-space: nowrap;
+/* ✅ 프롤로그 날짜 위 가운데: 포토북(웨딩빌리지) 바로가기 */
+.photobook-btn{
+  display: flex; flex-direction: column-reverse; align-items: center; gap: 10px;
+  width: max-content; margin: 0 auto 20px;
+  color: #222; font-size: 19px; font-weight: 700; line-height: 1; text-decoration: none; white-space: nowrap;
   -webkit-tap-highlight-color: transparent;
 }
 .photobook-btn img{
-  width: calc(40px / var(--z)); height: calc(40px / var(--z)); padding: calc(4px / var(--z));
+  width: calc(64px / var(--z)); height: calc(64px / var(--z)); padding: calc(8px / var(--z));
   display: block; border-radius: 999px; background: rgba(255,255,255,0.9);
   box-shadow: 0 6px 16px rgba(0,0,0,0.15);
   image-rendering: pixelated; transition: transform .12s ease;
 }
 .photobook-btn:active img{ transform: scale(0.92); }
-.photobook-btn i{ display: inline-block; font-style: normal; animation: photobookNudge 1.2s ease-in-out infinite; }
-@keyframes photobookNudge{ 50%{ transform: translateX(calc(4px / var(--z))); } }
 </style>
 </head>
 
@@ -1379,12 +1376,12 @@ body.modal-lock .phone-frame{ overflow: hidden !important; }
             용권 <span class="heart">♥</span> 유진
           </div>       
           <div class="invit fade-up delay-intro">
+            <a class="photobook-btn" href="https://moonuzzin.github.io/wedding-guest-book/" target="_blank" rel="noopener">
+              <img src="data:image/png;base64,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" alt="" />
+              <span>사진 올리기</span>
+            </a>
             2026년 11월 29일 오후 5시<br/>더링크 호텔 5F 가든홀
-          </div>
-          <a class="photobook-btn fade-up delay-intro" href="https://moonuzzin.github.io/wedding-guest-book/" target="_blank" rel="noopener">
-            <img src="data:image/png;base64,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" alt="" />
-            <span>포토북 <i>→</i></span>
-          </a>     
+          </div>     
       </section>
 
 
